@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "The Spartan Trainer",
+  "short_name": "Spartan",
+  "description": "A personal, adaptive 60-day beginner fitness program with bodyweight training, walking, mobility, and private progress tracking.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f1",
+  "theme_color": "#17231f",
+  "lang": "en-US",
+  "categories": ["health", "fitness", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
