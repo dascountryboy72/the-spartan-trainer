@@ -1,1 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17231f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spartan Trainer">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>The Spartan Trainer — 60-Day Foundation</title>
+<style>
+:root{--bg:#f3f5f1;--panel:#fff;--ink:#1d2924;--muted:#66736c;--line:#dce4dd;--green:#315d49;--green2:#e7f0e9;--gold:#c58b35;--dark:#17231f;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#17231f,#315d49);color:#fff;padding:28px 20px 30px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}
+.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:.72rem;font-weight:800;color:#c6d9ca}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:8px 0}
+header p{max-width:650px;color:#e0e9e2;margin:12px 0 0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid #789384;border-radius:99px;padding:5px 11px;font-size:.8rem;color:#f2f7f3}
+main{padding:22px 0 48px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 5px 20px #14251a08;margin-bottom:16px}
+h2{font-size:1.2rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 5px}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#f6f8f5;border-radius:13px;padding:12px}.stat strong{display:block;font-size:1.5rem;color:var(--green)}
+.progress{height:10px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:12px 0 7px}.progress>div{height:100%;width:0;background:var(--green);transition:width .25s}
+button,select{font:inherit}button{border:0;border-radius:12px;padding:11px 15px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}
+button.secondary{background:#edf2ee;color:var(--green);border:1px solid var(--line)}
+button:focus-visible,select:focus-visible{outline:3px solid #d7a64e;outline-offset:2px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+select{border:1px solid var(--line);border-radius:10px;padding:9px;background:#fff;color:var(--ink)}
+.dayrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.daybtn{background:#edf2ee;color:var(--green);padding:8px 11px}.daybtn.active{background:var(--green);color:#fff}
+.exercise{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.exercise:first-of-type{border-top:0}.dose{font-weight:800;color:var(--green);white-space:nowrap}
+.note{background:#fff8e9;border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;font-size:.9rem}
+.tag{display:inline-block;background:var(--green2);color:var(--green);padding:3px 8px;border-radius:99px;font-size:.75rem;font-weight:800;margin-bottom:7px}
+.checkline{display:flex;align-items:flex-start;gap:10px;padding:8px 0}.checkline input{width:18px;height:18px;margin-top:3px;accent-color:var(--green)}
+.mobility li{margin:7px 0}.footer{font-size:.82rem;color:var(--muted);padding:5px 2px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.card{padding:17px}.dose{font-size:.9rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">A personal training project</div>
+<h1>THE SPARTAN TRAINER</h1>
+<div style="font-weight:700;color:#e8c98f;letter-spacing:.08em">60-DAY FOUNDATION</div>
+<p>Build strength from the ground up. Improve mobility. Develop your core. Use your own body weight and progress at your pace.</p>
+<div class="pills"><span class="pill">No subscription</span><span class="pill">Bodyweight only</span><span class="pill">Beginner-friendly</span><span class="pill">15–25 minutes</span></div>
+</div></header>
+<main class="wrap">
+<div class="grid">
+<section>
+<div class="card">
+<h2>Your 60-day progress</h2>
+<div class="stats">
+<div class="stat"><strong id="completed">0</strong><span class="small muted">Days completed</span></div>
+<div class="stat"><strong id="daynum">1</strong><span class="small muted">Program day</span></div>
+<div class="stat"><strong id="streak">0</strong><span class="small muted">Current streak</span></div>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<div class="small muted" id="progressText">0 of 60 days completed</div>
+<div class="small muted" style="margin-top:8px">Your feedback is saved by exercise. The next time that exercise appears, the app will use your latest rating to suggest an adjustment.</div>
+<div class="actions">
+<button id="advance">Move to next day</button>
+<button class="secondary" id="reset">Reset progress</button>
+</div>
+</div>
 
+<div class="card" id="checkins">
+<h2>Scheduled progress check-ins</h2>
+<p class="small muted">The app checks these dates whenever you open it. Weight is due every 14 days; body measurements are due once each calendar month.</p>
+<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<div class="stat"><strong id="weightDue">Due now</strong><span class="small muted">Weight · every 2 weeks</span></div>
+<div class="stat"><strong id="measureDue">Due now</strong><span class="small muted">Measurements · monthly</span></div>
+</div>
+<div style="margin-top:15px">
+<h3>Weight check-in</h3>
+<div class="dayrow" style="align-items:center">
+<label class="small muted" for="weightDate">Date</label>
+<input id="weightDate" type="date" style="border:1px solid var(--line);border-radius:10px;padding:9px">
+<label class="small muted" for="weightUnit">Units</label>
+<select id="weightUnit"><option value="lb">Pounds</option><option value="kg">Kilograms</option></select>
+</div>
+<label class="small" for="weightValue">Weight</label>
+<input id="weightValue" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Enter weight" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:10px">
+<div class="actions"><button id="saveWeight">Save weight</button></div>
+<div id="weightStatus" class="small muted" aria-live="polite" style="margin-top:8px"></div>
+<div id="weightHistory" style="margin-top:12px"></div>
+</div>
+</div>
+<div class="card" id="exportHistory">
+<h2>Download your progress history</h2>
+<p class="small muted">Keep a copy of your journey so you can look back months or years from now. Exports are created on this device; nothing is uploaded or shared.</p>
+<div class="actions">
+<button id="exportJson">Download full backup (JSON)</button>
+<button class="secondary" id="exportCsv">Download history (CSV)</button>
+</div>
+<div id="exportStatus" class="small muted" aria-live="polite" style="margin-top:8px">The full backup includes workout progress, exercise feedback, weight entries, and body measurements.</div>
+</div>
+<div class="card" id="measurements">
+<h2>Body measurements</h2>
+<p class="small muted">Record measurements when you choose, ideally under similar conditions each time. Use inches or centimeters consistently. Measurements are for observing trends, not judging a single day.</p>
+<div class="dayrow" style="align-items:center">
+<label class="small muted" for="measureUnit">Units</label>
+<select id="measureUnit"><option value="in">Inches</option><option value="cm">Centimeters</option></select>
+<label class="small muted" for="measureDate">Date</label>
+<input id="measureDate" type="date" style="border:1px solid var(--line);border-radius:10px;padding:9px">
+</div>
+<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<label class="small">Hips<input class="measure-input" id="mHips" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 40.5" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+<label class="small">Chest<input class="measure-input" id="mChest" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 42" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+<label class="small">Arms<input class="measure-input" id="mArms" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 14" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+<label class="small">Thighs<input class="measure-input" id="mThighs" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 23" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+<label class="small">Calves<input class="measure-input" id="mCalves" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 15" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+<label class="small">Neck<input class="measure-input" id="mNeck" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 16" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:10px"></label>
+</div>
+<div class="actions"><button id="saveMeasurements">Save measurement entry</button><button class="secondary" id="clearMeasurementForm">Clear fields</button></div>
+<div id="measurementStatus" class="small muted" aria-live="polite" style="margin-top:8px"></div>
+<div id="measurementHistory" style="margin-top:14px"></div>
+</div>
+
+<div class="card">
+<h2 id="todayTitle">Today's session</h2>
+<div class="tag" id="phaseTag">FOUNDATION · DAYS 1–14</div>
+<p class="muted small" id="sessionIntro">Easy, controlled movement. Learn the patterns before adding more work.</p>
+<div class="dayrow" id="sessionTabs">
+<button class="daybtn active" data-session="A">Strength A</button>
+<button class="daybtn" data-session="B">Strength B</button>
+<button class="daybtn" data-session="C">Strength C</button>
+<button class="daybtn" data-session="W">Walk</button>
+<button class="daybtn" data-session="S">Full stretch</button>
+</div>
+<div id="exerciseList"></div>
+<div class="note" id="sessionNote">Move slowly and finish each set feeling like you could do a little more. Rest 60–90 seconds as needed.</div>
+<div class="actions"><button id="completeBtn">Mark this session complete</button><button class="secondary" id="timerBtn">Start 45-sec activity + rest</button></div>
+<div class="small muted" id="timerText" aria-live="polite">The activity timer is a maximum work window, not a target you must fill. Stop sooner if you've completed your comfortable reps or your form changes.</div>
+</div>
+</section>
+<aside>
+<div class="card">
+<h2>How the 60 days work</h2>
+<div class="exercise"><div><h3>Days 1–14 · Foundation</h3><div class="small muted">Practice the movements. One comfortable round at first; build to two.</div></div></div>
+<div class="exercise"><div><h3>Days 15–30 · Development</h3><div class="small muted">Add a few repetitions or a second round when the current level feels manageable.</div></div></div>
+<div class="exercise"><div><h3>Days 31–45 · Strengthening</h3><div class="small muted">Use slightly harder angles or slower repetitions, not rushed movements.</div></div></div>
+<div class="exercise"><div><h3>Days 46–60 · Conditioning</h3><div class="small muted">Build toward a comfortable beginner-level bodyweight circuit.</div></div></div>
+</div>
+<div class="card">
+<h2>Future variety: kettlebells</h2>
+<p class="small muted">Kettlebell sessions are intentionally not part of this first 60-day foundation. At the Day 60 review, we can decide whether to add one or two beginner-friendly kettlebell sessions, or keep progressing with bodyweight training alone.</p>
+<span class="tag">Unlock after the 60-day review</span>
+</div>
+<div class="card mobility">
+<h2>Walking and full-body stretch</h2>
+<p class="small muted">A gentle 5–8 minute option for non-strength days. Stay in a comfortable range.</p>
+<ul>
+<li>Tuesday, Thursday, Saturday: easy walking, starting around 10–15 minutes or less if needed.</li>
+<li>Sunday: full-body stretch session, around 10–15 minutes.</li>
+<li>Keep walking at a pace where you can speak comfortably.</li>
+</ul>
+</div>
+<div class="card">
+<h2>Training rules</h2>
+<ul class="small">
+<li>Start with one round if needed. Two rounds are a destination, not a requirement.</li>
+<li>Keep effort around 4–6 out of 10. You should be able to speak.</li>
+<li>Use a wall, bench, or sturdy support whenever helpful.</li>
+<li>Stop for sharp pain, dizziness, chest pain, or unusual shortness of breath.</li>
+<li>Rest or repeat a phase if your body needs more time.</li>
+<li>Walking days are intentionally easy. Increase duration gradually, not speed.</li>
+<li>Rate each exercise honestly. The app adjusts that movement individually rather than lowering your whole workout.</li>
+<li>Easy means a small progression may be appropriate; good means repeat; difficult means reduce; too difficult means use an easier variation.</li>
+<li>Any pain or concerning discomfort means stop that movement. Do not push through it.</li>
+</ul>
+<div class="note">If you have an injury, a medical restriction, or symptoms with exercise, check with a qualified clinician before progressing. This plan is general fitness guidance, not a medical assessment.</div>
+</div>
+</aside>
+</div>
+<div class="footer">Your progress is saved in this browser on this device. This is a standalone page; it does not require an account or subscription. The Spartan Trainer starts at Day 1 with Workout A.</div>
+</main>
+<script>
+const plans={
+ A:{name:"Workout A · Full-body basics",intro:"A gentle full-body session. Use a wall or bench as needed.",note:"Start with one round. Rest between exercises. Stop each set before your form changes.",ex:[
+ ["Chair sit-to-stand","5–8 reps","Use a chair or bench. Stand up smoothly, then sit down with control.","Keep knees tracking in line with toes."],
+ ["Wall push-up","5–8 reps","Hands on wall at chest height. Bend elbows, bring chest toward wall, press away.","Step closer to make it easier."],
+ ["Glute bridge","6–8 reps","Lie on your back, knees bent. Gently lift hips, pause, lower slowly.","Avoid arching your lower back."],
+ ["Standing calf raise","8–10 reps","Hold a support. Rise onto toes, pause, lower slowly.","Use both feet together."]
+ ]},
+ B:{name:"Workout B · Core and balance",intro:"Build stability and coordination with slow, supported movements.",note:"Quality matters more than range. Keep breathing; do not hold your breath.",ex:[
+ ["Supported march","20–30 seconds","Stand tall holding a support lightly. Lift one knee, lower, then switch.","Keep the movement small and steady."],
+ ["Bird dog — short range","4–6 each side","On hands and knees, slide one foot back or lift one hand. Alternate sides.","Keep hips and shoulders steady."],
+ ["Dead bug heel taps","5 each side","On your back with knees bent, slowly tap one heel away and return.","Keep your back comfortable; shorten the movement if needed."],
+ ["Incline plank","10–15 seconds","Hands on a sturdy bench or wall. Step feet back and hold a straight, comfortable line.","Use a wall for the easiest version."]
+ ]},
+ C:{name:"Workout C · Legs and upper body",intro:"A second strength day with simple movements and supported options.",note:"Move at a pace that lets you stay in control. Use a smaller range if needed.",ex:[
+ ["Supported mini-squat","6–8 reps","Hold a rail or sturdy support. Bend knees a little, then stand tall.","Only squat as low as feels comfortable."],
+ ["Incline push-up","5–8 reps","Use a wall or high, stable bench. Lower chest toward hands and press away.","A wall is the easiest option."],
+ ["Standing hip extension","6–8 each side","Hold support. Move one leg gently behind you without leaning forward.","Keep the movement small; don't arch your back."],
+ ["Bird dog — short range","4–6 each side","On hands and knees, slide one foot back or lift one hand. Alternate sides.","Keep your trunk steady."]
+ ]},
+ REST:{name:"Rest day · Recovery",intro:"Today is a true recovery day. No structured workout is scheduled. Let your body recover.",note:"Rest is part of training. If you feel like moving, take an easy comfortable walk; otherwise, put your feet up.",ex:[]},
+ W:{name:"Walking · Easy movement day",intro:"Today is about getting outside or moving comfortably. No pace target and no need to push.",note:"Start with 10–15 minutes at a pace where you can talk comfortably. If that is too much today, do 5 minutes. Build time gradually only when it feels good.",ex:[
+ ["Comfortable walk","10–15 minutes","Walk at an easy, conversational pace. Choose a flat, familiar route or an indoor option if needed.","Short walks count. You can split the time into two shorter walks."],
+ ["Optional gentle cooldown","1–2 minutes","Slow your pace before stopping. Let your breathing settle.","No need to turn this into a workout."]
+ ]},
+ S:{name:"Full-body stretch · Recovery day",intro:"A gentle whole-body reset. Move slowly, breathe, and never force a stretch.",note:"Hold each stretch at mild tension, not pain. Breathe normally. Use a wall or sturdy support for balance.",ex:[
+ ["Easy neck turns","3–4 each side","Turn your head gently left and right, staying in a comfortable range.","Do not pull on your head or force the movement."],
+ ["Shoulder rolls and chest opener","8 rolls; 20 sec","Roll shoulders forward and back, then gently open your chest.","Keep shoulders relaxed and avoid pinching."],
+ ["Cat-cow","5 slow reps","On hands and knees, gently round and extend your spine.","Move only through a comfortable range."],
+ ["Supported hip-flexor stretch","20 sec each side","Stand in a split stance, hold support, and gently shift forward.","Keep torso upright; no forcing."],
+ ["Hamstring stretch","20 sec each side","Place heel on a low stable step or keep foot on floor and hinge gently.","Keep back long; don't bounce."],
+ ["Calf stretch","20 sec each side","Face a wall, step one foot back, and gently press the rear heel toward the floor.","Keep the rear knee soft if that feels better."],
+ ["Figure-four or seated glute stretch","20 sec each side","Sit on a sturdy chair, cross one ankle over the opposite shin if comfortable, and hinge slightly forward.","Skip or reduce the range if the hip or knee complains."],
+ ["Slow breathing","5 easy breaths","Stand or sit comfortably and take slow, relaxed breaths.","Finish feeling settled, not strained."]
+ ]}
+};
+const phases=[
+ {end:14,name:"FOUNDATION",range:"DAYS 1–14",rounds:"1 round to start; build to 2",reps:1},
+ {end:30,name:"DEVELOPMENT",range:"DAYS 15–30",rounds:"2 rounds if comfortable",reps:1.15},
+ {end:45,name:"STRENGTHENING",range:"DAYS 31–45",rounds:"2 rounds; slower, controlled reps",reps:1.25},
+ {end:60,name:"CONDITIONING",range:"DAYS 46–60",rounds:"2 rounds; build toward 3 only if ready",reps:1.35}
+];
+const schedule=["A","W","B","W","C","W","S"];
+let state={day:1,completed:[],session:"A",feedback:{},measurements:[],measureUnit:"in",weights:[],weightUnit:"lb"};
+try{const saved=JSON.parse(localStorage.getItem("spartan40"));if(saved)state={...state,...saved,feedback:saved.feedback||{},measurements:saved.measurements||[],measureUnit:saved.measureUnit||"in",weights:saved.weights||[],weightUnit:saved.weightUnit||"lb"}}catch(e){}
+let timer=null,seconds=60;
+function save(){localStorage.setItem("spartan40",JSON.stringify(state));renderStats()}
+function phase(){return phases.find(p=>state.day<=p.end)||phases[3]}
+function renderStats(){
+ document.getElementById("completed").textContent=state.completed.length;
+ document.getElementById("daynum").textContent=state.day;
+ document.getElementById("bar").style.width=(state.completed.length/60*100)+"%";
+ document.getElementById("progressText").textContent=state.completed.length+" of 60 sessions completed";
+ let streak=0;for(let d=state.day;d>=1&&state.completed.includes(d);d--)streak++;
+ document.getElementById("streak").textContent=streak;
+}
+function render(){
+ renderStats();const p=phase();document.getElementById("phaseTag").textContent=p.name+" · "+p.range;
+ document.getElementById("todayTitle").textContent="Program day "+state.day;
+ const s=plans[state.session];document.getElementById("sessionIntro").textContent=s.intro;
+ document.getElementById("sessionNote").textContent=s.note+" "+p.rounds+".";
+ document.querySelectorAll(".daybtn").forEach(b=>b.classList.toggle("active",b.dataset.session===state.session));
+ const list=document.getElementById("exerciseList");list.innerHTML="";
+ if(s.ex.length===0){const rest=document.createElement("p");rest.className="muted";rest.textContent="No exercises today. Recovery helps your body adapt to training.";list.appendChild(rest)}
+ s.ex.forEach((e,i)=>{
+  const key=state.session+":"+e[0];
+  const saved=state.feedback[key]||"";
+  const div=document.createElement("div");div.className="exercise";
+  const content=document.createElement("div");
+  const heading=document.createElement("h3");heading.textContent=e[0];content.appendChild(heading);
+  const desc=document.createElement("div");desc.className="small muted";desc.textContent=e[2];content.appendChild(desc);
+  const cue=document.createElement("div");cue.className="small muted";cue.style.fontStyle="italic";cue.textContent=e[3];content.appendChild(cue);
+  const feedback=document.createElement("div");feedback.style.marginTop="9px";
+  const label=document.createElement("label");label.className="small muted";label.textContent="How did this feel? ";feedback.appendChild(label);
+  const select=document.createElement("select");select.setAttribute("aria-label","How "+e[0]+" felt");
+  const choices=[["","Choose feedback"],["easy","Easy — I could do more"],["good","Good — challenging but manageable"],["difficult","Difficult — I struggled"],["too_hard","Too difficult — couldn't complete comfortably"],["pain","Pain or concerning discomfort"]];
+  choices.forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;select.appendChild(o)});
+  select.value=saved;
+  select.addEventListener("change",()=>{
+    state.feedback[key]=select.value;
+    save();
+    render();
+  });
+  feedback.appendChild(select);content.appendChild(feedback);
+  const doseBox=document.createElement("div");doseBox.className="dose";
+  let dose=e[1],adaptation="";
+  if(saved==="easy"){dose="Next: +1–2 reps";adaptation="Last time felt easy. Try a small increase only if your form stays comfortable."}
+  else if(saved==="good"){dose="Repeat";adaptation="Last time was productive. Keep the same level."}
+  else if(saved==="difficult"){dose="Reduce 1–2 reps";adaptation="Last time was difficult. Do fewer repetitions or one round, and take more rest."}
+  else if(saved==="too_hard"){dose="Easier option";adaptation="Last time was too difficult. Use more support, a smaller range, or an easier variation. One short set is enough."}
+  else if(saved==="pain"){dose="Skip for now";adaptation="You reported pain or concerning discomfort. Do not repeat this movement until you have assessed what is going on; seek clinical advice for persistent or concerning symptoms."}
+  doseBox.textContent=dose;div.appendChild(content);div.appendChild(doseBox);
+  if(adaptation){const tip=document.createElement("div");tip.className="small muted";tip.style.gridColumn="1 / -1";tip.textContent=adaptation;div.appendChild(tip)}
+  list.appendChild(div);
+ });
+ const done=state.completed.includes(state.day);
+ document.getElementById("completeBtn").textContent=done?"Session completed ✓":"Mark this session complete";
+ document.getElementById("completeBtn").disabled=done;
+ document.getElementById("completeBtn").style.opacity=done?".65":"1";
+}
+document.querySelectorAll(".daybtn").forEach(b=>b.addEventListener("click",()=>{state.session=b.dataset.session;render()}));
+document.getElementById("completeBtn").addEventListener("click",()=>{if(!state.completed.includes(state.day))state.completed.push(state.day);save();render()});
+document.getElementById("advance").addEventListener("click",()=>{if(state.day<60)state.day++;state.session=schedule[(state.day-1)%7];save();render()});
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("Reset workout progress and exercise feedback? Your weight and measurement history will be kept.")){state={...state,day:1,completed:[],session:"A",feedback:{}};save();render()}});
+let intervalStage="idle";
+function startInterval(stage){
+ const out=document.getElementById("timerText");
+ const btn=document.getElementById("timerBtn");
+ intervalStage=stage;seconds=45;
+ btn.textContent="Stop timer";
+ out.textContent=(stage==="work"?"Activity":"Rest")+" — 45 seconds remaining";
+ timer=setInterval(()=>{
+  seconds--;
+  out.textContent=(stage==="work"?"Activity":"Rest")+" — "+seconds+" seconds remaining";
+  if(seconds<=0){
+   clearInterval(timer);timer=null;
+   if(stage==="work"){
+    out.textContent="Activity window complete. Rest starts now.";
+    startInterval("rest");
+   }else{
+    intervalStage="idle";
+    btn.textContent="Start 45-sec activity + rest";
+    out.textContent="Rest complete — ready for the next exercise when you are. Take longer if you need it.";
+   }
+  }
+ },1000);
+}
+document.getElementById("timerBtn").addEventListener("click",()=>{
+ const btn=document.getElementById("timerBtn");
+ const out=document.getElementById("timerText");
+ if(timer){
+  clearInterval(timer);timer=null;intervalStage="idle";
+  btn.textContent="Start 45-sec activity + rest";
+  out.textContent="Timer stopped. Take the time you need.";
+  return;
+ }
+ startInterval("work");
+});
+
+const measurementFields=[
+ ["hips","Hips"],["chest","Chest"],["arms","Arms"],
+ ["thighs","Thighs"],["calves","Calves"],["neck","Neck"]
+];
+
+function downloadText(filename, content, mime){
+ const blob=new Blob([content],{type:mime});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportStamp(){
+ const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+document.getElementById("exportJson").addEventListener("click",()=>{
+ const backup={
+  app:"The Spartan Trainer",
+  exportVersion:1,
+  exportedAt:new Date().toISOString(),
+  note:"Private local progress backup. Keep this file somewhere safe.",
+  data:state
+ };
+ downloadText("spartan-trainer-backup-"+exportStamp()+".json",JSON.stringify(backup,null,2),"application/json");
+ document.getElementById("exportStatus").textContent="Full backup downloaded. Keep it somewhere safe; it contains your saved training and body-progress history.";
+});
+document.getElementById("exportCsv").addEventListener("click",()=>{
+ const rows=[
+  ["Record type","Date","Unit","Weight","Hips","Chest","Arms","Thighs","Calves","Neck","Program day","Session","Exercise","Feedback"]
+ ];
+ const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ (state.weights||[]).forEach(w=>rows.push(["Weight",w.date,w.unit,w.value,"","","","","","","","","",""]));
+ (state.measurements||[]).forEach(m=>{
+  const v=m.values||{};
+  rows.push(["Measurements",m.date,m.unit,"",v.hips??"",v.chest??"",v.arms??"",v.thighs??"",v.calves??"",v.neck??"","","","",""]);
+ });
+ (state.completed||[]).forEach(day=>rows.push(["Workout completed","","","","","","","","","",day,schedule[(day-1)%7]||"","",""]));
+ Object.entries(state.feedback||{}).forEach(([key,value])=>{
+  const parts=key.split(":");
+  rows.push(["Exercise feedback","","","","","","","","","","",parts[0]||"",parts.slice(1).join(":")||"",value]);
+ });
+ const csv=rows.map(row=>row.map(quote).join(",")).join("\r\n");
+ downloadText("spartan-trainer-history-"+exportStamp()+".csv","\uFEFF"+csv,"text/csv;charset=utf-8");
+ document.getElementById("exportStatus").textContent="Spreadsheet history downloaded. Open the CSV in Excel, Google Sheets, or another spreadsheet app.";
+});
+
+function localDateString(){
+ const d=new Date();const off=d.getTimezoneOffset();return new Date(d.getTime()-off*60000).toISOString().slice(0,10);
+}
+
+function daysBetween(a,b){
+ const parse=s=>new Date(s+"T00:00:00Z").getTime();
+ return Math.floor((parse(b)-parse(a))/86400000);
+}
+function latestByDate(items){return [...items].sort((a,b)=>b.date.localeCompare(a.date))[0]||null}
+function renderCheckins(){
+ const today=localDateString();
+ const latestWeight=latestByDate(state.weights||[]);
+ const latestMeasure=[...(state.measurements||[])].filter(x=>x.date.slice(0,7)===today.slice(0,7)&&["hips","chest","arms","thighs","calves","neck"].every(k=>x.values&&x.values[k]!==undefined)).sort((a,b)=>b.date.localeCompare(a.date))[0]||null;
+ const wDue=!latestWeight||daysBetween(latestWeight.date,today)>=14;
+ const mDue=!latestMeasure;
+ document.getElementById("weightDue").textContent=wDue?"Due now":Math.max(0,14-daysBetween(latestWeight.date,today))+" days";
+ document.getElementById("measureDue").textContent=mDue?"Due now":"Recorded this month";
+ document.getElementById("weightDate").value=today;
+ document.getElementById("weightUnit").value=state.weightUnit||"lb";
+ const hist=document.getElementById("weightHistory");
+ if(!state.weights||!state.weights.length){hist.innerHTML='<p class="small muted">No weight entries yet.</p>';return}
+ const sorted=[...state.weights].sort((a,b)=>b.date.localeCompare(a.date));
+ let out='<h3>Weight history</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.88rem"><thead><tr><th style="text-align:left;padding:7px;border-bottom:1px solid var(--line)">Date</th><th style="text-align:right;padding:7px;border-bottom:1px solid var(--line)">Weight</th><th style="text-align:center;padding:7px;border-bottom:1px solid var(--line)">Unit</th><th></th></tr></thead><tbody>';
+ sorted.forEach(x=>{out+='<tr><td style="padding:7px;border-bottom:1px solid var(--line)">'+x.date+'</td><td style="text-align:right;padding:7px;border-bottom:1px solid var(--line)">'+x.value+'</td><td style="text-align:center;padding:7px;border-bottom:1px solid var(--line)">'+x.unit+'</td><td style="text-align:right;padding:7px;border-bottom:1px solid var(--line)"><button class="secondary delete-weight" data-id="'+x.id+'" style="padding:5px 8px;font-size:.75rem">Delete</button></td></tr>'});
+ out+='</tbody></table></div>';
+ hist.innerHTML=out;
+ hist.querySelectorAll(".delete-weight").forEach(btn=>btn.addEventListener("click",()=>{
+  if(confirm("Delete this weight entry?")){state.weights=state.weights.filter(x=>String(x.id)!==btn.dataset.id);save();renderCheckins()}
+ }));
+}
+document.getElementById("weightUnit").addEventListener("change",e=>{state.weightUnit=e.target.value;save()});
+document.getElementById("saveWeight").addEventListener("click",()=>{
+ const value=Number(document.getElementById("weightValue").value);
+ const date=document.getElementById("weightDate").value||localDateString();
+ if(!Number.isFinite(value)||value<=0){document.getElementById("weightStatus").textContent="Enter a valid weight first.";return}
+ state.weights.push({id:Date.now(),date,value,unit:state.weightUnit||"lb"});
+ save();renderCheckins();
+ document.getElementById("weightValue").value="";
+ document.getElementById("weightStatus").textContent="Weight saved. Your next check-in will be due in 14 days.";
+});
+function renderMeasurements(){
+ const unit=document.getElementById("measureUnit");
+ unit.value=state.measureUnit||"in";
+ const history=document.getElementById("measurementHistory");
+ if(!state.measurements.length){history.innerHTML='<p class="small muted">No measurements saved yet. Your first entry will appear here.</p>';return}
+ const sorted=[...state.measurements].sort((a,b)=>b.date.localeCompare(a.date));
+ const latest=sorted[0];
+ let table='<h3>Saved entries</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.85rem"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">Date</th>';
+ measurementFields.forEach(([,label])=>table+='<th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+label+'</th>');
+ table+='<th style="text-align:center;padding:8px;border-bottom:1px solid var(--line)">Unit</th><th style="padding:8px;border-bottom:1px solid var(--line)"></th></tr></thead><tbody>';
+ sorted.forEach(entry=>{
+  table+='<tr><td style="padding:8px;border-bottom:1px solid var(--line);white-space:nowrap">'+entry.date+'</td>';
+  measurementFields.forEach(([key])=>table+='<td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+(entry.values[key]??"—")+'</td>');
+  table+='<td style="text-align:center;padding:8px;border-bottom:1px solid var(--line)">'+(entry.unit==="cm"?"cm":"in")+'</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)"><button class="secondary delete-measurement" data-id="'+entry.id+'" style="padding:5px 8px;font-size:.75rem">Delete</button></td></tr>';
+ });
+ table+='</tbody></table></div><p class="small muted">Each entry shows its own unit. Keep units consistent when comparing measurements over time.</p>';
+ history.innerHTML=table;
+ history.querySelectorAll(".delete-measurement").forEach(btn=>btn.addEventListener("click",()=>{
+  if(confirm("Delete this measurement entry?")){
+   state.measurements=state.measurements.filter(x=>String(x.id)!==btn.dataset.id);
+   save();renderMeasurements();renderCheckins();
+  }
+ }));
+}
+document.getElementById("measureDate").value=localDateString();
+document.getElementById("measureUnit").addEventListener("change",e=>{
+ state.measureUnit=e.target.value;save();
+});
+document.getElementById("saveMeasurements").addEventListener("click",()=>{
+ const date=document.getElementById("measureDate").value||localDateString();
+ const values={};let count=0;
+ measurementFields.forEach(([key])=>{
+  const raw=document.getElementById("m"+key.charAt(0).toUpperCase()+key.slice(1)).value;
+  if(raw!==""){const n=Number(raw);if(Number.isFinite(n)&&n>0){values[key]=n;count++}}
+ });
+ if(!count){document.getElementById("measurementStatus").textContent="Enter at least one measurement before saving.";return}
+ const entry={id:Date.now(),date,unit:state.measureUnit||"in",values};
+ state.measurements.push(entry);save();renderMeasurements();renderCheckins();
+ document.getElementById("measurementStatus").textContent=count===6?"All six measurements saved. Your next full measurement check-in is due next month.":"Partial measurement entry saved. The monthly reminder will remain due until all six measurements are recorded together.";
+ measurementFields.forEach(([key])=>document.getElementById("m"+key.charAt(0).toUpperCase()+key.slice(1)).value="");
+});
+document.getElementById("clearMeasurementForm").addEventListener("click",()=>{
+ measurementFields.forEach(([key])=>document.getElementById("m"+key.charAt(0).toUpperCase()+key.slice(1)).value="");
+ document.getElementById("measurementStatus").textContent="";
+});
+renderMeasurements();
+renderCheckins();
+render();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Offline support unavailable",err)));}</script>
+</body></html>
