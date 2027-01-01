@@ -1,10 +1,11 @@
-const CACHE_NAME = "spartan-trainer-v1";
+const CACHE_NAME = "spartan-trainer-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./spartan-icon-192.png",
   "./spartan-icon-512.png",
+  "./apple-touch-icon.png",
   "./spartan-brand.png"
 ];
 
